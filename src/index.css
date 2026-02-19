@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 25% 7%;
+    --foreground: 190 100% 95%;
+
+    --card: 230 20% 12%;
+    --card-foreground: 190 100% 95%;
+
+    --popover: 230 20% 12%;
+    --popover-foreground: 190 100% 95%;
+
+    --primary: 185 100% 50%;
+    --primary-foreground: 230 25% 7%;
+
+    --secondary: 320 100% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 230 15% 18%;
+    --muted-foreground: 220 15% 55%;
+
+    --accent: 270 100% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 15% 22%;
+    --input: 230 15% 22%;
+    --ring: 185 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Game-specific tokens */
+    --neon-cyan: 185 100% 50%;
+    --neon-magenta: 320 100% 55%;
+    --neon-purple: 270 100% 65%;
+    --neon-yellow: 50 100% 55%;
+    --neon-green: 140 100% 45%;
+
+    --glass-bg: 230 20% 12% / 0.6;
+    --glass-border: 185 100% 50% / 0.2;
+    --glass-shadow: 185 100% 50% / 0.15;
+
+    --gradient-neon: linear-gradient(135deg, hsl(185 100% 50%), hsl(270 100% 65%));
+    --gradient-magenta: linear-gradient(135deg, hsl(320 100% 55%), hsl(270 100% 65%));
+    --gradient-fuel: linear-gradient(90deg, hsl(0 84% 60%), hsl(50 100% 55%), hsl(140 100% 45%));
+
+    --shadow-neon: 0 0 20px hsl(185 100% 50% / 0.3), 0 0 60px hsl(185 100% 50% / 0.1);
+    --shadow-magenta: 0 0 20px hsl(320 100% 55% / 0.3), 0 0 60px hsl(320 100% 55% / 0.1);
+
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+
+    --sidebar-background: 230 20% 10%;
+    --sidebar-foreground: 190 100% 95%;
+    --sidebar-primary: 185 100% 50%;
+    --sidebar-primary-foreground: 230 25% 7%;
+    --sidebar-accent: 230 15% 18%;
+    --sidebar-accent-foreground: 190 100% 95%;
+    --sidebar-border: 230 15% 22%;
+    --sidebar-ring: 185 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-neon);
+  }
+
+  .neon-text {
+    color: hsl(var(--primary));
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.5), 0 0 30px hsl(var(--primary) / 0.3);
+  }
+
+  .neon-text-magenta {
+    color: hsl(var(--secondary));
+    text-shadow: 0 0 10px hsl(var(--secondary) / 0.5), 0 0 30px hsl(var(--secondary) / 0.3);
+  }
+
+  .neon-glow-btn {
+    @apply rounded-2xl px-8 py-3 font-bold uppercase tracking-wider transition-all duration-300;
+    font-family: var(--font-display);
+    background: var(--gradient-neon);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-neon);
+  }
+
+  .neon-glow-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.5), 0 0 80px hsl(var(--primary) / 0.2);
+  }
+
+  .neon-glow-btn:active {
+    transform: scale(0.97);
+  }
+
+  .neon-glow-btn-secondary {
+    @apply rounded-2xl px-8 py-3 font-bold uppercase tracking-wider transition-all duration-300;
+    font-family: var(--font-display);
+    background: var(--gradient-magenta);
+    color: hsl(var(--secondary-foreground));
+    box-shadow: var(--shadow-magenta);
+  }
+
+  .neon-glow-btn-secondary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px hsl(var(--secondary) / 0.5), 0 0 80px hsl(var(--secondary) / 0.2);
+  }
+
+  .glass-panel-heavy {
+    background: hsl(230 20% 8% / 0.85);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: 0 0 40px hsl(0 0% 0% / 0.5);
+  }
+
+  .neon-button-primary {
+    @apply rounded-xl px-6 py-3 font-bold uppercase tracking-wider transition-all duration-300;
+    font-family: var(--font-display);
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    color: black;
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.4);
+    border: 2px solid #fef08a;
+  }
+
+  .neon-button-primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 40px rgba(250, 204, 21, 0.6);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
